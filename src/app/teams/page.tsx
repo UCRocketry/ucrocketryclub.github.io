@@ -9,7 +9,7 @@ import { teams } from "@/data/teams";
 export const metadata: Metadata = {
   title: "Subteams",
   description:
-    "The eight subteams that build UC Rocketry Club vehicles — airframe, propulsion, avionics, recovery, simulation, operations, payload and business.",
+    "The two subteams that build UC Rocketry Club vehicles — Structures and Avionics.",
 };
 
 export default function TeamsPage() {
@@ -17,7 +17,7 @@ export default function TeamsPage() {
     <>
       <PageHero
         eyebrow="Subteams"
-        title="Eight ways into the rocket."
+        title="Two ways into the rocket."
         description="A launch vehicle is too big for one person to hold in their head. We split it into subteams so a first-year can own something real in week two, and so specialists can go deep."
       >
         <nav aria-label="Jump to subteam" className="flex flex-wrap gap-2">

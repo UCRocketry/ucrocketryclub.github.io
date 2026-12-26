@@ -17,9 +17,13 @@ export const site = {
   email: "ucrocketryclub@gmail.com",
   university: "University of Cincinnati",
   location: "Cincinnati, Ohio",
-  /** Replace with the hosted PDF once it has a permanent home. */
+  /** Served from the public directory. */
   sponsorshipPacket: "/sponsorship-packet.pdf",
 } as const;
+
+export function withBasePath(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
 
 export const socials = [
   {
@@ -41,6 +45,11 @@ export const socials = [
     label: "CampusLink",
     href: "https://campuslink.uc.edu/organization/uc-rocketry-club",
     handle: "UC Rocketry Club",
+  },
+  {
+    label: "Linktree",
+    href: "https://linktr.ee/ucrocketry",
+    handle: "ucrocketry",
   },
 ] as const;
 

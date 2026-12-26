@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Rule } from "@/components/ui";
-import { nav, site, socials } from "@/data/site";
+import { nav, site, socials, withBasePath } from "@/data/site";
 import { teams } from "@/data/teams";
 import { projects } from "@/data/projects";
 
@@ -16,7 +16,7 @@ export function Footer() {
           <div className="md:col-span-4">
             <Link href="/" className="flex items-center gap-3">
               <Image
-                src="/images/brand/logo.png"
+                src={withBasePath("/images/brand/logo.png")}
                 alt=""
                 width={48}
                 height={48}
@@ -74,7 +74,7 @@ export function Footer() {
           <div className="md:col-span-3">
             <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Subteams</h3>
             <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-1">
-              {teams.slice(0, 6).map((t) => (
+              {teams.map((t) => (
                 <li key={t.slug}>
                   <Link
                     href={`/teams#${t.slug}`}

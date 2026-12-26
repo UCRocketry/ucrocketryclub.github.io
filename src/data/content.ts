@@ -1,14 +1,12 @@
 /**
  * Assorted page content: stats, sponsor tiers, FAQ, roadmap.
- * Items marked PLACEHOLDER are written to be edited — they are reasonable
- * defaults for a collegiate rocketry team, not verified UCRC facts.
  */
 
-/* ---------- headline stats (real, from the previous site) ---------- */
+/* ---------- headline stats ---------- */
 export const stats = [
-  { value: 23, suffix: "", label: "L1 certifications", sub: "Level 1 high-power certified members" },
-  { value: 8, suffix: "", label: "L2 certifications", sub: "Level 2 high-power certified members" },
-  { value: 13, suffix: "+", label: "Years of experience", sub: "Combined across the exec board" },
+  { value: 25, suffix: "+", label: "Active members", sub: "Building toward high-powered flight" },
+  { value: 30, suffix: "+", label: "L1 certifications", sub: "Level 1 high-power certified members" },
+  { value: 100, suffix: " km", label: "Kármán line goal", sub: "Long-term club mission" },
   { value: 10116, suffix: " ft", label: "Altitude record", sub: "Double or Nothing, Spring 2026" },
 ];
 
@@ -24,7 +22,7 @@ export const audiences = [
   {
     kicker: "For companies",
     title: "Sponsor a build",
-    body: "Your support pays for motors, composites, avionics and travel. In return you get your logo on the airframe, access to our members, and a team that reports back with real flight data.",
+    body: "Your support pays for motors, composites and avionics. Every tier includes social media and website recognition; contributions over $1,000 also include resume book access and a rocket logo.",
     href: "/sponsors",
     cta: "Sponsorship options",
   },
@@ -38,42 +36,42 @@ export const audiences = [
 ];
 
 /* ---------- roadmap to the Kármán line ---------- */
-export const roadmap = [
-  {
-    phase: "Phase 01",
-    title: "Reliable two-stage flight",
-    status: "Complete",
-    body: "Two-stage vehicles to 10,000 ft with redundant avionics, supersonic flight, and both passive and pyrotechnic staging demonstrated.",
-    marker: "10,116 ft",
-  },
-  {
-    phase: "Phase 02",
-    title: "High altitude & autonomy",
+export const roadmap = {
+  next: {
+    phase: "Next launch · April 2027",
+    title: "Double or Nothing II",
     status: "Active",
-    body: "A 30,000 ft class vehicle, in-house propulsion research, live telemetry downlink, and flight computers that make their own staging decisions.",
+    body: "The next two-stage vehicle is planned to reach 30,000 ft.",
     marker: "30,000 ft",
   },
-  {
-    phase: "Phase 03",
-    title: "Airframe qualification",
-    status: "Planned",
-    body: "Composite airframes qualified for sustained high-Mach flight, active stabilisation, and recovery systems that work in thin air.",
-    marker: "100,000 ft",
-  },
-  {
-    phase: "Phase 04",
-    title: "The Kármán line",
+  branches: [
+    {
+      title: "Single-stage flight",
+      status: "Planned",
+      body: "A single-stage vehicle targeting Mach 4+ during the 2027–2029 program.",
+      marker: "Mach 4+",
+    },
+    {
+      title: "Two-stage high-altitude flight",
+      status: "Planned",
+      body: "A two-stage vehicle targeting 80,000–120,000 ft during the 2027–2029 program.",
+      marker: "80,000–120,000 ft",
+    },
+  ],
+  goal: {
+    phase: "Long-term goal · 2030",
+    title: "Spaceshot",
     status: "Goal",
-    body: "A student-built vehicle that crosses 100 kilometres. The reason the club exists.",
-    marker: "100 km",
+    body: "Reach 330,000 ft and the Kármán line.",
+    marker: "330,000 ft",
   },
-];
+};
 
 /* ---------- what members actually do ---------- */
 export const memberValue = [
   {
     title: "Get certified",
-    body: "Members work toward NAR/Tripoli Level 1 and Level 2 high-power certifications. 23 of us hold L1, 8 hold L2.",
+    body: "Members work toward NAR/Tripoli Level 1 and Level 2 high-power certifications. The club has earned more than 30 Level 1 certifications.",
   },
   {
     title: "Own real hardware",
@@ -89,66 +87,19 @@ export const memberValue = [
   },
 ];
 
-/* ---------- PLACEHOLDER: sponsorship tiers ---------- */
-export const sponsorTiers = [
-  {
-    name: "Supporter",
-    amount: "$250+",
-    perks: [
-      "Name listed on our website",
-      "Thanked in post-launch social posts",
-      "End-of-season results report",
-    ],
-  },
-  {
-    name: "Bronze",
-    amount: "$500+",
-    perks: [
-      "Everything in Supporter",
-      "Small logo on the airframe",
-      "Logo on the team banner at events",
-    ],
-  },
-  {
-    name: "Silver",
-    amount: "$1,500+",
-    perks: [
-      "Everything in Bronze",
-      "Prominent logo placement on the airframe",
-      "Résumé book access for recruiting",
-      "Invitation to a launch day",
-    ],
-  },
-  {
-    name: "Gold",
-    amount: "$3,000+",
-    perks: [
-      "Everything in Silver",
-      "Primary logo placement on the vehicle",
-      "On-campus tech talk or recruiting session",
-      "Featured in all launch media",
-    ],
-  },
-  {
-    name: "Title",
-    amount: "$7,500+",
-    perks: [
-      "Everything in Gold",
-      "Naming rights on a flight vehicle",
-      "Dedicated design review with the team",
-      "Custom partnership built around your goals",
-    ],
-  },
-];
+/* ---------- sponsorship tiers ---------- */
+export const sponsorTiers = ["Over $500", "Over $1000", "Over $3000"] as const;
 
-/* ---------- PLACEHOLDER: what sponsorship funds ---------- */
-export const fundingBreakdown = [
-  { label: "Motors & energetics", pct: 35, note: "Commercial high-power motors, igniters, ejection charges" },
-  { label: "Airframe materials", pct: 25, note: "Fiberglass, carbon fiber, aluminium, hardware" },
-  { label: "Avionics & electronics", pct: 20, note: "PCB fabrication, sensors, batteries, GPS trackers" },
-  { label: "Travel & competition", pct: 15, note: "Launch site travel, competition entry, lodging" },
-  { label: "Tooling & shop", pct: 5, note: "Consumables, fixtures, test equipment" },
-];
+export const sponsorBenefits = [
+  { label: "Social Media Highlight", fromTier: 0, color: "bg-uc" },
+  { label: "Logo on Website", fromTier: 0, color: "bg-uc" },
+  { label: "Resume book access", fromTier: 1, color: "bg-amber-400" },
+  { label: "Logo on Rocket", fromTier: 1, color: "bg-amber-400" },
+  { label: "Merchandise", fromTier: 1, color: "bg-amber-400" },
+  { label: "Scale Model of Rocket", fromTier: 1, color: "bg-amber-400" },
+  { label: "Invite to Launch Day", fromTier: 2, color: "bg-white" },
+  { label: "CDR and PDR Access", fromTier: 2, color: "bg-white" },
+] as const;
 
 /* ---------- PLACEHOLDER: join FAQ ---------- */
 export const faq = [
@@ -158,7 +109,7 @@ export const faq = [
   },
   {
     q: "Do I have to be an engineering major?",
-    a: "No. We need aerospace and mechanical engineers, but also CS and electrical students for avionics, business and marketing students for sponsorship, and anyone who can shoot decent photos on launch day.",
+    a: "No. Aerospace and mechanical students fit Structures, while CS and electrical students fit Avionics. Anyone who is curious and willing to learn can contribute.",
   },
   {
     q: "How much time does it take?",
@@ -193,7 +144,7 @@ export const joinSteps = [
   {
     n: "03",
     title: "Pick a subteam",
-    body: "Airframe, propulsion, avionics, recovery, simulation, payload, ops or business. Try more than one — most members do.",
+    body: "Choose Structures or Avionics. Both teams work closely together to design, build and fly the rocket.",
   },
   {
     n: "04",

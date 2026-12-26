@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { site } from "@/data/site";
+import { site, withBasePath } from "@/data/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     siteName: site.shortName,
-    images: [{ url: "/images/brand/og.png", width: 1200, height: 630 }],
+    images: [{ url: withBasePath("/images/brand/og.png"), width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
@@ -52,11 +52,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.shortName} — ${site.tagline}`,
     description: site.description,
-    images: ["/images/brand/og.png"],
+    images: [withBasePath("/images/brand/og.png")],
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/images/brand/logo-512.png",
+    icon: withBasePath("/favicon.ico"),
+    apple: withBasePath("/images/brand/logo-512.png"),
   },
 };
 
@@ -70,17 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="no-js scroll-pt-24">
-      <head>
-        {/* Drops the no-js guard as soon as scripting is confirmed, so scroll
-            reveals stay hidden until observed — but never hide content if JS
-            is off or fails to load. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.remove('no-js')`,
-          }}
-        />
-      </head>
+    <html lang="en" className="no-js scroll-pt-24" data-scroll-behavior="smooth">
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable} antialiased`}
       >

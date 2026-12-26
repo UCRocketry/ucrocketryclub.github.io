@@ -80,7 +80,7 @@ export function CTABand({
   title?: string;
   body?: string;
   primary?: { href: string; label: string };
-  secondary?: { href: string; label: string };
+  secondary?: { href: string; label: string; download?: boolean };
 }) {
   return (
     <section className="relative overflow-hidden">
@@ -99,7 +99,11 @@ export function CTABand({
             <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{body}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button href={primary.href}>{primary.label}</Button>
-              <Button href={secondary.href} variant="secondary">
+              <Button
+                href={secondary.href}
+                variant="secondary"
+                download={secondary.download}
+              >
                 {secondary.label}
               </Button>
             </div>

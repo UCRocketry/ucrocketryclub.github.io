@@ -147,9 +147,15 @@ Use them in classes as `bg-void`, `text-muted`, `border-line`, `text-uc-light`, 
 
 ## Deploying
 
-The build is static, so most hosts work with zero config:
+The site is configured for static export. `npm run build` generates the deployable
+site in `out/`. For GitHub Pages:
 
-- **Vercel / Netlify** — connect the repo, it detects Next.js automatically.
-- **GitHub Pages / any static host** — add `output: "export"` and
-  `images: { unoptimized: true }` to `next.config.ts`, run `npm run build`, and serve
-  the generated `out/` directory.
+1. Set the repository's Pages source to **GitHub Actions** under **Settings → Pages**.
+2. Push to `main`; `.github/workflows/deploy.yml` builds the site and deploys `out/`.
+
+The repository root must contain `package.json`, `src/`, and `public/`. This project is
+hosted from a project repository, so the Pages workflow sets
+`NEXT_PUBLIC_BASE_PATH=/ucrocketryclub.github.io` for the preview URL. When connecting
+the custom domain, remove that workflow setting so the site is built at the domain root.
+
+Vercel and Netlify can also deploy the project directly as a Next.js app.

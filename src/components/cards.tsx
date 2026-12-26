@@ -4,6 +4,7 @@ import { StatusPill } from "@/components/ui";
 import type { Project } from "@/data/projects";
 import type { Officer } from "@/data/leadership";
 import type { Team } from "@/data/teams";
+import { withBasePath } from "@/data/site";
 
 /* ---------------- Project card ---------------- */
 export function ProjectCard({ project }: { project: Project }) {
@@ -14,7 +15,7 @@ export function ProjectCard({ project }: { project: Project }) {
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
-          src={project.image}
+          src={withBasePath(project.image)}
           alt={project.name}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -56,27 +57,23 @@ export function ProjectCard({ project }: { project: Project }) {
 /* ---------------- Person card ---------------- */
 export function PersonCard({ person }: { person: Officer }) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-uc/40">
-      <div className="relative aspect-square overflow-hidden">
+    <div className="group flex h-full items-center gap-5 rounded-2xl border border-line bg-surface p-5 transition-all duration-500 hover:-translate-y-1 hover:border-uc/40">
+      <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-xl">
         <Image
-          src={person.photo}
+          src={withBasePath(person.photo)}
           alt={person.name}
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover grayscale transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:grayscale-0"
+          sizes="112px"
+          style={{ objectPosition: person.photoPosition }}
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-90" />
       </div>
 
-      <div className="relative p-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-uc-light">
+      <div className="min-w-0">
+        <h3 className="font-display text-xl font-bold leading-tight">{person.name}</h3>
+        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-uc-light">
           {person.role}
         </p>
-        <h3 className="mt-2 text-lg font-bold leading-tight">{person.name}</h3>
-        {person.major && <p className="mt-1 text-xs text-dim">{person.major}</p>}
-        {person.bio && (
-          <p className="mt-3 text-sm leading-relaxed text-muted">{person.bio}</p>
-        )}
       </div>
     </div>
   );

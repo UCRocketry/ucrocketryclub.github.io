@@ -64,6 +64,7 @@ type ButtonProps = {
   variant?: "primary" | "secondary" | "ghost";
   className?: string;
   external?: boolean;
+  download?: boolean;
 };
 
 const buttonBase =
@@ -83,6 +84,7 @@ export function Button({
   variant = "primary",
   className = "",
   external,
+  download,
 }: ButtonProps) {
   const cls = `${buttonBase} ${buttonVariants[variant]} ${className}`;
   const inner = (
@@ -99,7 +101,13 @@ export function Button({
 
   if (external || href.startsWith("http") || href.endsWith(".pdf")) {
     return (
-      <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
+      <a
+        href={href}
+        className={cls}
+        download={download}
+        target={download ? undefined : "_blank"}
+        rel={download ? undefined : "noopener noreferrer"}
+      >
         {inner}
       </a>
     );
@@ -114,9 +122,9 @@ export function Button({
 /* ---------------- Status pill ---------------- */
 export function StatusPill({ status }: { status: string }) {
   const tone =
-    status === "Flown" || status === "Complete"
+    status === "Flown" || status === "Complete" || status === "Active"
       ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-      : status === "In development" || status === "Active"
+      : status === "In development"
         ? "border-flame/30 bg-flame/10 text-flame"
         : "border-line bg-white/5 text-muted";
 

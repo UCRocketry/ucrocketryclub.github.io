@@ -9,6 +9,44 @@ import { teams } from "@/data/teams";
 import { audiences, roadmap } from "@/data/content";
 import { site } from "@/data/site";
 
+type RoadmapMilestone = {
+  phase?: string;
+  title: string;
+  status: string;
+  body: string;
+  marker: string;
+};
+
+function RoadmapCard({
+  milestone,
+  delay,
+  className,
+}: {
+  milestone: RoadmapMilestone;
+  delay: number;
+  className: string;
+}) {
+  return (
+    <Reveal delay={delay} className={className}>
+      <article className="group flex h-full flex-col justify-center rounded-2xl border border-line bg-surface p-7 transition-all duration-500 hover:border-uc/40 hover:bg-surface-2">
+        {milestone.phase && (
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
+            {milestone.phase}
+          </p>
+        )}
+        <p className="mt-2 font-display text-2xl font-bold text-uc-light">
+          {milestone.marker}
+        </p>
+        <h3 className="mt-4 text-xl font-bold">{milestone.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{milestone.body}</p>
+        <div className="mt-5">
+          <StatusPill status={milestone.status} />
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
 export default function HomePage() {
   const featured = projects.filter((p) => p.status === "Flown");
 
@@ -119,34 +157,47 @@ export default function HomePage() {
         <Container size="wide" className="relative">
           <SectionHeading
             eyebrow="The long game"
-            title="From 10,000 feet to 100 kilometres."
-            description="The Kármán line is 328,084 feet up. Here is how a student team gets there — one qualified capability at a time."
+            title="From 30,000 feet to 100 kilometres."
+            description="Double or Nothing II is planned to launch in April 2027. From there, two flight paths build toward a 330,000-foot spaceshot."
             align="center"
           />
 
-          <ol className="mt-16 space-y-4">
-            {roadmap.map((r, i) => (
-              <Reveal key={r.phase} delay={i * 90}>
-                <li className="group grid gap-5 rounded-2xl border border-line bg-surface p-7 transition-all duration-500 hover:border-uc/40 hover:bg-surface-2 sm:grid-cols-12 sm:items-center sm:gap-8">
-                  <div className="sm:col-span-3">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-                      {r.phase}
-                    </p>
-                    <p className="mt-2 font-display text-2xl font-bold text-uc-light">
-                      {r.marker}
-                    </p>
-                  </div>
-                  <div className="sm:col-span-7">
-                    <h3 className="text-xl font-bold">{r.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{r.body}</p>
-                  </div>
-                  <div className="sm:col-span-2 sm:text-right">
-                    <StatusPill status={r.status} />
-                  </div>
-                </li>
-              </Reveal>
+          <div
+            role="group"
+            aria-label="Flight roadmap"
+            className="mt-16 grid gap-4 lg:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1.2fr)_2rem_minmax(0,1fr)] lg:grid-rows-2 lg:items-stretch"
+          >
+            <RoadmapCard
+              milestone={roadmap.next}
+              delay={0}
+              className="lg:col-start-1 lg:row-span-2 lg:flex lg:items-center"
+            />
+            {roadmap.branches.map((milestone, index) => (
+              <RoadmapCard
+                key={milestone.title}
+                milestone={milestone}
+                delay={(index + 1) * 90}
+                className={`lg:col-start-3 ${index === 0 ? "lg:row-start-1" : "lg:row-start-2"}`}
+              />
             ))}
-          </ol>
+            <RoadmapCard
+              milestone={roadmap.goal}
+              delay={270}
+              className="lg:col-start-5 lg:row-span-2 lg:flex lg:items-center"
+            />
+            <span
+              aria-hidden
+              className="hidden items-center justify-center text-2xl text-uc lg:col-start-2 lg:row-span-2 lg:flex"
+            >
+              →
+            </span>
+            <span
+              aria-hidden
+              className="hidden items-center justify-center text-2xl text-uc lg:col-start-4 lg:row-span-2 lg:flex"
+            >
+              →
+            </span>
+          </div>
         </Container>
       </section>
 
@@ -156,8 +207,8 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               eyebrow="How we are organised"
-              title="Eight subteams. Pick where you fit."
-              description="You are not assigned a job. You choose the part of the vehicle you want to own, and most members end up touching more than one."
+              title="Two subteams. Pick where you fit."
+              description="You are not assigned a job. Choose Structures or Avionics and own a real part of the vehicle."
             />
             <Reveal delay={160}>
               <Button href="/teams" variant="secondary">
@@ -166,7 +217,7 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2">
             {teams.map((t, i) => (
               <Reveal key={t.slug} delay={i * 60}>
                 <Link

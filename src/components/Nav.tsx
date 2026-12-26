@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/data/site";
+import { nav, site, withBasePath } from "@/data/site";
 
 export function Nav() {
   const pathname = usePathname();
@@ -44,7 +44,7 @@ export function Nav() {
           {/* Wordmark */}
           <Link href="/" className="group flex items-center gap-3" aria-label={site.name}>
             <Image
-              src="/images/brand/logo.png"
+              src={withBasePath("/images/brand/logo.png")}
               alt=""
               width={40}
               height={40}

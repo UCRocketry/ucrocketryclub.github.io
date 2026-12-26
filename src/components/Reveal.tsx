@@ -21,12 +21,14 @@ export function Reveal({
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    document.documentElement.classList.remove("no-js");
+
     const el = ref.current;
     if (!el) return;
 
     // Respect reduced motion and no-JS-observer environments.
     if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+      el.classList.add("is-visible");
       return;
     }
 

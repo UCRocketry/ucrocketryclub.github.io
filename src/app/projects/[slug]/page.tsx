@@ -6,6 +6,7 @@ import { Container, Rule, StatusPill } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { CTABand } from "@/components/sections";
 import { getProject, projects } from "@/data/projects";
+import { withBasePath } from "@/data/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     openGraph: {
       title: `${project.name} — UC Rocketry Club`,
       description: project.summary,
-      images: [{ url: project.image }],
+      images: [{ url: withBasePath(project.image) }],
     },
   };
 }
@@ -43,7 +44,7 @@ export default async function ProjectPage({ params }: Params) {
       <section className="relative overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-44">
         <div aria-hidden className="absolute inset-0">
           <Image
-            src={project.image}
+            src={withBasePath(project.image)}
             alt=""
             fill
             priority
@@ -194,7 +195,7 @@ export default async function ProjectPage({ params }: Params) {
                   className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line"
                 >
                   <Image
-                    src={src}
+                    src={withBasePath(src)}
                     alt={`${project.name} — image ${i + 1}`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

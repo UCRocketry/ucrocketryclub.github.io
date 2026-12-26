@@ -12,6 +12,7 @@ export type Officer = {
   name: string;
   role: string;
   photo: string;
+  photoPosition?: string;
   major?: string;
   year?: string;
   bio?: string;
@@ -57,7 +58,8 @@ export const leadership: Officer[] = [
   {
     name: "Kush Patel",
     role: "Outreach Officer",
-    photo: "/images/team/kush-patel.jpg",
+    photo: "/images/gallery/team/kush.JPG",
+    photoPosition: "50% 35%",
     major: "Computer Science",
     bio: "Runs recruitment, sponsor relations, and the club's public presence on and off campus.",
   },

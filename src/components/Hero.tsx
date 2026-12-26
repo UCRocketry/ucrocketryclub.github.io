@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { Button, Container } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
+import { withBasePath } from "@/data/site";
 
 const telemetry = [
   { k: "Altitude record", v: "10,116 ft" },
-  { k: "Max velocity", v: "Mach 1.05" },
+  { k: "Max velocity", v: "Mach 1" },
   { k: "Stages flown", v: "2" },
   { k: "Target", v: "100 km" },
 ];
@@ -15,7 +16,7 @@ export function Hero() {
       {/* Backdrop */}
       <div aria-hidden className="absolute inset-0">
         <Image
-          src="/images/hero.jpg"
+          src={withBasePath("/images/gallery/main_1.jpg")}
           alt=""
           fill
           priority

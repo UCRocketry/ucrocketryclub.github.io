@@ -6,12 +6,12 @@ import { CTABand, PageHero, StatsRow } from "@/components/sections";
 import { PersonCard } from "@/components/cards";
 import { leadership } from "@/data/leadership";
 import { memberValue } from "@/data/content";
-import { site } from "@/data/site";
+import { site, withBasePath } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Who the University of Cincinnati Rocketry Club is, how we work, and the people running it.",
+    "Founded in 2009, the University of Cincinnati Rocketry Club builds high-powered rockets and develops the next generation of aerospace engineers.",
 };
 
 const cycle = [
@@ -38,7 +38,7 @@ const certs = [
     level: "Level 1",
     motors: "H – I class",
     body: "The entry certification. Fly and recover a rocket on an H or I motor and you can buy and fly your own high-power hardware.",
-    count: "23 members certified",
+    count: "30+ members certified",
   },
   {
     level: "Level 2",
@@ -60,7 +60,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About the club"
         title="A student team that flies real hardware."
-        description="The University of Cincinnati Rocketry Club is a registered student organisation building multi-stage high-powered rockets. We are engineers, coders, machinists and organisers — most of whom joined knowing nothing about rocketry."
+        description="Founded in 2009, the University of Cincinnati Rocketry Club is a registered student organisation building multi-stage high-powered rockets. We are engineers, coders, machinists and organisers — most of whom joined knowing nothing about rocketry."
       />
 
       {/* Mission / vision */}
@@ -155,7 +155,7 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-2">
               <div className="relative min-h-[280px] lg:min-h-full">
                 <Image
-                  src="/images/gallery/pad-03.jpg"
+                  src={withBasePath("/images/gallery/pad-03.jpg")}
                   alt="Club members preparing a rocket for flight"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -218,18 +218,19 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Leadership */}
+      {/* Current team */}
       <section className="pb-24 sm:pb-32">
         <Container size="wide">
           <SectionHeading
-            eyebrow="Executive board"
-            title="The people running the club."
-            description="Six officers elected by the membership. They set the technical direction, manage the budget, own safety, and keep the lights on."
+            eyebrow="Our current team"
+            title="The people behind the rockets."
+            description="Meet the folks who make all of this possible day to day."
+            align="center"
           />
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {leadership.map((p, i) => (
-              <Reveal key={p.name} delay={i * 80}>
+              <Reveal key={p.name} delay={i * 80} className="h-full">
                 <PersonCard person={p} />
               </Reveal>
             ))}

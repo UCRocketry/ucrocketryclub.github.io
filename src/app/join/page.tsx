@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTABand, PageHero } from "@/components/sections";
 import { faq, joinSteps, memberValue } from "@/data/content";
 import { teams } from "@/data/teams";
-import { site, socials } from "@/data/site";
+import { site, socials, withBasePath } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Join",
@@ -93,10 +93,10 @@ export default function JoinPage() {
                   Good. We need you too.
                 </h2>
                 <p className="mt-5 leading-relaxed text-muted">
-                  A rocket team is not only rocket scientists. Someone has to write the sponsor
-                  packet, run the socials, shoot launch day, keep the books, and code the
-                  flight software. If you are a CS, business, design or comms student, there is
-                  a real job here with your name on it.
+                  A rocket team needs more than one kind of engineer. Structures welcomes
+                  aerospace and mechanical students, while Avionics needs CS and electrical
+                  skills for flight software and electronics. No prior rocket experience is
+                  required.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-2">
                   {teams.map((t) => (
@@ -112,7 +112,7 @@ export default function JoinPage() {
               </div>
               <div className="relative min-h-[300px] lg:min-h-full">
                 <Image
-                  src="/images/gallery/pad-04.jpg"
+                  src={withBasePath("/images/gallery/pad-04.jpg")}
                   alt="Club members at a launch"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

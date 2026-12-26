@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Button, Container, Rule, SectionHeading } from "@/components/ui";
+import Image from "next/image";
+import { Button, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { CTABand, PageHero, StatsRow } from "@/components/sections";
-import { fundingBreakdown, sponsorTiers } from "@/data/content";
-import { site } from "@/data/site";
+import { sponsorBenefits, sponsorTiers } from "@/data/content";
+import { site, withBasePath } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -14,20 +15,27 @@ export const metadata: Metadata = {
 const why = [
   {
     title: "Reach engineers before they graduate",
-    body: "Our members are aerospace, mechanical, electrical and computer science students who already know how to work a shop and hit a deadline. Sponsors get résumé access and recruiting time.",
+    body: "Our members are aerospace, mechanical, electrical and computer science students who learn by designing, building and flying real hardware. Resume book access is included at the $1,000+ level.",
   },
   {
-    title: "Your logo flies",
-    body: "Sponsor marks go on the airframe, the team banner, and every piece of launch media we produce. Rocket photos travel further than a logo on a website.",
+    title: "Your support is visible",
+    body: "Sponsors receive a social media highlight and website recognition. At the $1,000+ level, the sponsorship packet also includes a logo on the rocket.",
   },
   {
-    title: "You get reported back to",
-    body: "After every campaign we send sponsors the flight data, the photos, and an honest write-up of what worked and what did not. You will know exactly what your money did.",
+    title: "Fuel the next campaign",
+    body: "Support goes toward the motors, materials and avionics behind our high-powered rockets and the students who build them.",
   },
   {
     title: "Support a UC student org directly",
     body: "We are a registered student organisation at the University of Cincinnati. Contributions go straight into hardware, travel and the students building it.",
   },
+];
+
+const sponsors = [
+  { name: "Relativity", logo: "/images/brand/relativity-logo-square.png", enlarge: true },
+  { name: "Designfusion", logo: "/images/brand/designfusion.png" },
+  { name: "GreyLabs", logo: "/images/brand/greylabs.png" },
+  { name: "Tribunal", logo: "/images/brand/tribunal.png" },
 ];
 
 export default function SponsorsPage() {
@@ -39,7 +47,7 @@ export default function SponsorsPage() {
         description="Motors, composites, avionics and travel are expensive, and student org budgets do not cover them. Sponsors are the reason our rockets fly — and they get a genuine return for it."
       >
         <div className="flex flex-wrap gap-3">
-          <Button href={site.sponsorshipPacket} external>
+          <Button href={withBasePath(site.sponsorshipPacket)} download>
             Download the packet
           </Button>
           <Button href="/contact" variant="secondary">
@@ -56,7 +64,7 @@ export default function SponsorsPage() {
           <SectionHeading
             eyebrow="Why sponsor us"
             title="What you get back."
-            description="This is not a donation with a thank-you note. It is a partnership with a team that produces measurable results four times a year."
+            description="This is not a donation with a thank-you note. It is a partnership with students designing, building and flying high-powered rockets."
           />
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2">
@@ -77,33 +85,29 @@ export default function SponsorsPage() {
         </Container>
       </section>
 
-      {/* Where the money goes */}
+      {/* What sponsorship supports */}
       <section className="pb-24 sm:pb-32">
         <Container size="wide">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Where it goes"
-                title="Every dollar has a job."
-                description="A rough breakdown of how a season's sponsorship budget gets spent. Nothing goes to overhead — there isn't any."
+                eyebrow="What it supports"
+                title="Help build the next vehicle."
+                description="Sponsorship supports the hardware and work behind our high-powered rocketry program."
               />
             </Reveal>
 
             <Reveal delay={140} className="lg:col-span-6 lg:col-start-7">
-              <div className="space-y-6">
-                {fundingBreakdown.map((f) => (
-                  <div key={f.label}>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-sm font-semibold text-ink">{f.label}</span>
-                      <span className="font-mono text-sm text-uc-light">{f.pct}%</span>
-                    </div>
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-line-soft">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-uc to-flame"
-                        style={{ width: `${f.pct}%` }}
-                      />
-                    </div>
-                    <p className="mt-2 text-xs text-dim">{f.note}</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {[
+                  ["Motors and propulsion", "Powering high-powered and multi-stage flights."],
+                  ["Airframe materials", "Building and testing the structures that fly."],
+                  ["Avionics", "Equipping vehicles with flight computers and electronics."],
+                  ["Project development", "Supporting the students and work behind each vehicle."],
+                ].map(([title, body]) => (
+                  <div key={title} className="rounded-2xl border border-line bg-surface p-6">
+                    <h3 className="font-semibold text-ink">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
                   </div>
                 ))}
               </div>
@@ -117,53 +121,76 @@ export default function SponsorsPage() {
         <Container size="wide">
           <SectionHeading
             eyebrow="Tiers"
-            title="Partnership levels."
-            description="Every tier includes everything below it. If none of these fit, tell us what you need — we would rather build something that works for you."
+            title="Benefits by contribution level."
             align="center"
           />
 
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {sponsorTiers.map((t, i) => {
-              const featured = t.name === "Gold";
-              return (
-                <Reveal
-                  key={t.name}
-                  delay={i * 80}
-                  className={`relative flex h-full flex-col rounded-2xl border p-7 transition-colors ${
-                    featured
-                      ? "border-uc/50 bg-gradient-to-b from-uc/[0.09] to-surface"
-                      : "border-line bg-surface"
-                  }`}
-                >
-                  {featured && (
-                    <span className="absolute -top-2.5 left-7 rounded-full bg-uc px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white">
-                      Most common
-                    </span>
-                  )}
-                  <h3 className="font-display text-xl font-bold">{t.name}</h3>
-                  <p className="mt-1.5 font-mono text-sm text-uc-light">{t.amount}</p>
-                  <Rule className="my-5" />
-                  <ul className="flex-1 space-y-3">
-                    {t.perks.map((p) => (
-                      <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-muted">
-                        <span
-                          aria-hidden
-                          className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-uc"
-                        />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <Reveal delay={140} className="mt-8 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
-              Placeholder tiers — confirm amounts and benefits against your sponsorship packet
-            </p>
+          <Reveal delay={100} className="mt-14 overflow-x-auto rounded-2xl border border-line bg-surface">
+            <table className="w-full min-w-[700px] table-fixed border-collapse">
+              <thead>
+                <tr className="border-b border-uc/50">
+                  <th
+                    scope="col"
+                    className="w-[46%] px-6 py-5 text-left font-mono text-[10px] uppercase tracking-[0.16em] text-dim"
+                  >
+                    Benefit
+                  </th>
+                  {sponsorTiers.map((tier) => (
+                    <th
+                      key={tier}
+                      scope="col"
+                      className="px-4 py-5 text-center font-display text-base font-bold text-ink sm:text-lg"
+                    >
+                      {tier}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sponsorBenefits.map((benefit) => (
+                  <tr key={benefit.label} className="border-b border-line last:border-0">
+                    <th
+                      scope="row"
+                      className={`px-6 py-4 text-left text-sm font-medium sm:text-base ${
+                        benefit.fromTier === 0
+                          ? "text-uc-light"
+                          : benefit.fromTier === 1
+                            ? "text-amber-400"
+                            : "text-ink"
+                      }`}
+                    >
+                      {benefit.label}
+                    </th>
+                    {sponsorTiers.map((tier, tierIndex) => {
+                      const included = tierIndex >= benefit.fromTier;
+                      return (
+                        <td
+                          key={tier}
+                          aria-label={included ? "Included" : "Not included"}
+                          className="px-4 py-4 text-center"
+                        >
+                          {included && (
+                            <span
+                              aria-hidden
+                              className={`mx-auto block h-3 w-3 rounded-full ${benefit.color}`}
+                            />
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </Reveal>
+
+          <p className="mt-6 text-center text-sm leading-relaxed text-muted">
+            Materials, software and services count toward a sponsorship tier at their monetary
+            value. Donations by mail can be sent to
+          </p>
+          <address className="mt-2 text-center text-sm not-italic text-muted">
+            University of Cincinnati, 2220 Victory Pkwy, Cincinnati, OH 45206, Room 411.
+          </address>
         </Container>
       </section>
 
@@ -176,21 +203,19 @@ export default function SponsorsPage() {
             align="center"
           />
           <Reveal delay={100}>
-            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="flex h-28 items-center justify-center bg-surface font-mono text-[10px] uppercase tracking-[0.16em] text-dim"
-                >
-                  Your logo here
+            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+              {sponsors.map((sponsor) => (
+                <div key={sponsor.name} className="relative h-28 overflow-hidden bg-white">
+                  <Image
+                    src={withBasePath(sponsor.logo)}
+                    alt={sponsor.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className={`object-contain p-5 ${sponsor.enlarge ? "scale-[2.5]" : ""}`}
+                  />
                 </div>
               ))}
             </div>
-          </Reveal>
-          <Reveal delay={160} className="mt-8 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
-              Drop sponsor logos into /public/images/sponsors and swap this grid
-            </p>
           </Reveal>
         </Container>
       </section>
@@ -199,7 +224,11 @@ export default function SponsorsPage() {
         title="Let's talk about a partnership."
         body="Tell us what you want out of it and we will build the package around that."
         primary={{ href: "/contact", label: "Contact us" }}
-        secondary={{ href: site.sponsorshipPacket, label: "Download the packet" }}
+        secondary={{
+          href: site.sponsorshipPacket,
+          label: "Download the packet",
+          download: true,
+        }}
       />
     </>
   );
